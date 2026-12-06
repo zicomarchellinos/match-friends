@@ -1,0 +1,25 @@
+# Render Blueprint — Match Friends
+# Deploy: Render Dashboard -> New -> Blueprint -> pilih repo ini.
+# Setelah service jalan, isi env var Firebase di tab Environment
+# (atau biarkan kosong dulu: server tetap jalan dengan penyimpanan
+# in-memory sebagai fallback, data hilang saat restart).
+services:
+  - type: web
+    name: match-friends
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      # PORT disediakan otomatis oleh Render — jangan diisi manual.
+      # Kredensial Firebase (service account) — isi dari Firebase Console:
+      # Project settings -> Service accounts -> Generate new private key.
+      - key: FIREBASE_PROJECT_ID
+        sync: false
+      - key: FIREBASE_CLIENT_EMAIL
+        sync: false
+      - key: FIREBASE_PRIVATE_KEY
+        sync: false
